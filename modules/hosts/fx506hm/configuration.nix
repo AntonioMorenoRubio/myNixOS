@@ -19,6 +19,8 @@ flake.nixosModules.fx506hm_Configuration = { config, pkgs, lib, ... }: {
 	inputs.nixos-hardware.nixosModules.asus-fx506hm
   self.nixosModules.communications
   self.nixosModules.remoteDesktop
+  self.nixosModules.office
+  self.nixosModules.obsidian
     ];
 
   nixpkgs.config.android_sdk.accept_license = true;

@@ -1,11 +1,17 @@
 { self, inputs, ... }: {
-  flake.nixosModules.obsidian = { pkgs, lib, ... }: {
-    nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
-        inputs.unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.obsidian
-    ];
-
-    nixpkgs.config.permittedInsecurePackages = [
-        "electron-39.8.10"
+  flake.nixosModules.obsidian = { pkgs, ... }: let
+    pkgsUnstable = import inputs.unstable {
+      system = pkgs.stdenv.hostPlatform.system;
+      config = {
+        allowUnfree = true;
+        permittedInsecurePackages = [
+          "electron-39.8.10"
+        ];
+      };
+    };
+  in {
+    environment.systemPackages = [
+      pkgsUnstable.obsidian
     ];
   };
 }
