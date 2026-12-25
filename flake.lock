@@ -451,6 +451,7 @@
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_4",
         "reliquary-archiver-nix-module": "reliquary-archiver-nix-module",
+        "sops-nix": "sops-nix",
         "unstable": "unstable",
         "wrapper-modules": "wrapper-modules"
       }
@@ -473,6 +474,26 @@
       "original": {
         "owner": "oxalica",
         "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "sops-nix": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796704025,
+        "narHash": "sha256-aE8NIdGrZ/b9c6htSyYU7kl9tEXyLayCduCYMewX1Yw=",
+        "owner": "Mic92",
+        "repo": "sops-nix",
+        "rev": "031cadb3ecf121a36c6808fd920bc7475e4215e7",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Mic92",
+        "repo": "sops-nix",
         "type": "github"
       }
     },

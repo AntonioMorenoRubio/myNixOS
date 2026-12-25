@@ -1,0 +1,6 @@
+secrets/
+*.age
+*.enc
+*.key
+*.pem
+keys.txt

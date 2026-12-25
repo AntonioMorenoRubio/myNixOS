@@ -1,0 +1,7 @@
+.worktrees/
+*.age
+*.key
+*.pem
+keys.txt
+secrets/*.dec.yaml
+secrets/*.plain.yaml

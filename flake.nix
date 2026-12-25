@@ -37,6 +37,11 @@
 
     foundryvtt.url = "github:reckenrode/nix-foundryvtt";
 
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # nvim-config = {
     #   url = "github:AntonioMorenoRubio/nvim-config";
     #   inputs.nixpkgs.follows = "nixpkgs";

@@ -13,6 +13,7 @@ flake.nixosModules.desktop_Configuration = { config, pkgs, lib, ... }: {
     [ # Include the results of the hardware scan.
 	self.nixosModules.desktop_Hardware
 	self.nixosModules.garbageCollection
+	self.nixosModules.sops
 	self.nixosModules.fonts
 	#self.nixosModules.niri
 	self.nixosModules.wlClipboard
@@ -70,6 +71,16 @@ flake.nixosModules.desktop_Configuration = { config, pkgs, lib, ... }: {
   # Set your time zone.
   time.timeZone = "Europe/Madrid";
   services.timesyncd.enable = true;
+
+  services.gnome.gcr-ssh-agent.enable = false;
+
+  sops.defaultSopsFile = ../../../secrets/desktop.yaml;
+  sops.age.keyFile = "/home/antonio/.config/sops/age/keys.txt";
+  sops.secrets."ssh/github_ed25519" = {
+    owner = "antonio";
+    group = "users";
+    mode = "0400";
+  };
 
   # Select internationalisation properties.
   i18n.defaultLocale = "es_ES.UTF-8";

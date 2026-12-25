@@ -26,6 +26,18 @@
         email = "amrinformatica10@gmail.com";
     };
 
+    programs.ssh = {
+        enable = true;
+        enableDefaultConfig = false;
+        settings."github.com" = {
+            IdentityFile = "/run/secrets/ssh/github_ed25519";
+            IdentitiesOnly = true;
+            AddKeysToAgent = "yes";
+        };
+    };
+
+    services.ssh-agent.enable = true;
+
     xdg.userDirs = {
       enable = true;
       setSessionVariables = true;
