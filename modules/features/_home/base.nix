@@ -1,6 +1,6 @@
 { pkgs, ... }: {
   home.packages = with pkgs; [
-    floorp-bin
+    firefox
     thunderbird
     kdePackages.kate
     bitwarden-desktop

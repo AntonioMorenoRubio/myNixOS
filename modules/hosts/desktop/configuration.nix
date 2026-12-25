@@ -14,7 +14,7 @@ flake.nixosModules.desktop_Configuration = { config, pkgs, lib, ... }: {
 	self.nixosModules.desktop_Hardware
 	self.nixosModules.garbageCollection
 	self.nixosModules.fonts
-	self.nixosModules.niri
+	#self.nixosModules.niri
 	self.nixosModules.wlClipboard
 	self.nixosModules.podman
 	self.nixosModules.steam
@@ -33,17 +33,18 @@ flake.nixosModules.desktop_Configuration = { config, pkgs, lib, ... }: {
   self.nixosModules.rss
   self.nixosModules.office
   self.nixosModules.amule
-  self.nixosModules.foundryvtt
-  self.nixosModules.wonderdraft
-  self.nixosModules.dungeondraft
+  #self.nixosModules.foundryvtt
+  #self.nixosModules.wonderdraft
+  #self.nixosModules.dungeondraft
   self.nixosModules.multimedia
   self.nixosModules.media-editing
-  self.nixosModules.ibkr
+  #self.nixosModules.ibkr
+  self.nixosModules.floorp
     ];
 
   nixpkgs.config.android_sdk.accept_license = true;
 
-  myNiri.package = self.packages.${pkgs.stdenv.hostPlatform.system}.myNiri-desktop;
+  #myNiri.package = self.packages.${pkgs.stdenv.hostPlatform.system}.myNiri-desktop;
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   nix.settings.trusted-users = [ "root" "antonio" ];

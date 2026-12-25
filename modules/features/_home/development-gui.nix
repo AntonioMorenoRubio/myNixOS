@@ -4,9 +4,9 @@
     podman-desktop
 
     # IDEs
-    jetbrains.rider
-    jetbrains.idea
-    jetbrains.webstorm
+    #jetbrains.rider
+    #jetbrains.idea
+    #jetbrains.webstorm
 
     # Browsers for Web Development
     chromium
