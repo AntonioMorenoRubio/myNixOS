@@ -1,5 +1,6 @@
 { self, ... }: {
-  flake.nixosModules.dungeondraft = { pkgs, lib, ... }:
+  flake.nixosModules.dungeondraft =
+    { pkgs, lib, ... }:
     let
       dungeondraft = pkgs.stdenv.mkDerivation rec {
         pname = "dungeondraft";
@@ -28,9 +29,19 @@
 
         preFixup =
           let
-            libPath = lib.makeLibraryPath (with pkgs; [
-              libxcursor libxinerama libxrandr libx11 libxi libGL alsa-lib pulseaudio
-            ]);
+            libPath = lib.makeLibraryPath (
+              with pkgs;
+              [
+                libxcursor
+                libxinerama
+                libxrandr
+                libx11
+                libxi
+                libGL
+                alsa-lib
+                pulseaudio
+              ]
+            );
           in
           ''
             patchelf \

@@ -1,7 +1,7 @@
 { pkgs, ... }:
 let
-  wine = pkgs.wine;                          # 32-bit puro, para CC3+ y su suite
-  wineWow = pkgs.wineWow64Packages.stable;   # con WOW64, solo para FT3+
+  wine = pkgs.wine; # 32-bit puro, para CC3+ y su suite
+  wineWow = pkgs.wineWow64Packages.stable; # con WOW64, solo para FT3+
   winetricks = pkgs.winetricks;
   installersRoot = "/mnt/PERSONAL/Juegos-Rol-Apps/Campaign Cartographer Installers";
   winePrefix = "$HOME/.local/share/wineprefixes/profantasy";
@@ -60,7 +60,7 @@ in
       wine "${installersRoot}/$1"
     '')
 
-        (pkgs.writeShellScriptBin "profantasy-install-all" ''
+    (pkgs.writeShellScriptBin "profantasy-install-all" ''
       export WINEPREFIX=${winePrefix}
       export PATH="${wine}/bin:$PATH"
       set -e

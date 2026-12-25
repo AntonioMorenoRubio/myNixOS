@@ -1,11 +1,10 @@
 { pkgs, pkgs-unstable, ... }: {
-home.packages =
+  home.packages =
     (with pkgs; [
       llama-cpp
       lmstudio
     ])
-    ++
-    (with pkgs-unstable; [
+    ++ (with pkgs-unstable; [
       opencode
       rtk
     ]);

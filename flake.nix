@@ -25,7 +25,7 @@
     };
 
     autofirma-nix = {
-      url = "github:nix-community/autofirma-nix";  # For nixpkgs-unstable
+      url = "github:nix-community/autofirma-nix"; # For nixpkgs-unstable
       # url = "github:nix-community/autofirma-nix/release-25.05";  # For NixOS 25.05
       inputs.nixpkgs.follows = "unstable";
     };
@@ -48,5 +48,5 @@
     # };
   };
 
-  outputs = inputs: inputs.flake-parts.lib.mkFlake {inherit inputs;} (inputs.import-tree ./modules);
+  outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
 }

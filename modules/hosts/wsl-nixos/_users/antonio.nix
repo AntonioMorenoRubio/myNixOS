@@ -1,36 +1,42 @@
-{ self, pkgs, config, ... }: {
-    imports = [
-        "${self}/modules/features/_home/development-cli.nix"
-        #"${self}/modules/features/_home/neovim.nix"
-        "${self}/modules/features/_home/fish.nix"
-        "${self}/modules/features/_home/starship.nix"
-        "${self}/modules/features/_home/kitty.nix"
-    ];
-    
-    home = {
-        username = "antonio";
-        homeDirectory = "/home/antonio";
-        file."Projects".source = config.lib.file.mkOutOfStoreSymlink "/mnt/f/Projects";
-        stateVersion = "26.05";
-    };
+{
+  self,
+  pkgs,
+  config,
+  ...
+}:
+{
+  imports = [
+    "${self}/modules/features/_home/development-cli.nix"
+    #"${self}/modules/features/_home/neovim.nix"
+    "${self}/modules/features/_home/fish.nix"
+    "${self}/modules/features/_home/starship.nix"
+    "${self}/modules/features/_home/kitty.nix"
+  ];
 
-    programs.git.settings.user = {
-        name = "AntonioMorenoRubio";
-        email = "amrinformatica10@gmail.com";
-    };
+  home = {
+    username = "antonio";
+    homeDirectory = "/home/antonio";
+    file."Projects".source = config.lib.file.mkOutOfStoreSymlink "/mnt/f/Projects";
+    stateVersion = "26.05";
+  };
 
-    xdg.userDirs = {
-      enable = true;
-      setSessionVariables = true;
-      createDirectories = true;
-      desktop     = "${config.home.homeDirectory}/Escritorio";
-      download    = "${config.home.homeDirectory}/Descargas";
-      templates   = "${config.home.homeDirectory}/Plantillas";
-      publicShare = "${config.home.homeDirectory}/Público";
-      documents   = "${config.home.homeDirectory}/Documentos";
-      music       = "${config.home.homeDirectory}/Música";
-      pictures    = "${config.home.homeDirectory}/Imágenes";
-      videos      = "${config.home.homeDirectory}/Vídeos";
-      projects    = "/mnt/f/Projects";
-    };
+  programs.git.settings.user = {
+    name = "AntonioMorenoRubio";
+    email = "amrinformatica10@gmail.com";
+  };
+
+  xdg.userDirs = {
+    enable = true;
+    setSessionVariables = true;
+    createDirectories = true;
+    desktop = "${config.home.homeDirectory}/Escritorio";
+    download = "${config.home.homeDirectory}/Descargas";
+    templates = "${config.home.homeDirectory}/Plantillas";
+    publicShare = "${config.home.homeDirectory}/Público";
+    documents = "${config.home.homeDirectory}/Documentos";
+    music = "${config.home.homeDirectory}/Música";
+    pictures = "${config.home.homeDirectory}/Imágenes";
+    videos = "${config.home.homeDirectory}/Vídeos";
+    projects = "/mnt/f/Projects";
+  };
 }

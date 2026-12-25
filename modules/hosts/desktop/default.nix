@@ -5,7 +5,8 @@ let
     inherit system;
     config.allowUnfree = true;
   };
-in {
+in
+{
   flake.nixosConfigurations.desktop = inputs.nixpkgs.lib.nixosSystem {
     inherit system;
     modules = [
