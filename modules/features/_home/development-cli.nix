@@ -46,19 +46,23 @@
     enable = true;
     enableFishIntegration = true;
     defaultCommand = "fd --type f --hidden --exclude .git";
-    fileWidgetCommand = "fd --type f --hidden --exclude .git";
-    changeDirWidgetCommand = "fd --type d --hidden --exclude .git";
     defaultOptions = [
       "--height=40%"
       "--layout=reverse"
       "--border"
     ];
-    fileWidgetOptions = [
-      "--preview 'bat --style=numbers --color=always --line-range :200 {}'"
-    ];
-    changeDirWidgetOptions = [
-      "--preview 'tree -C {} | head -200'"
-    ];
+    fileWidget = {
+      command = "fd --type f --hidden --exclude .git";
+      options = [
+        "--preview 'bat --style=numbers --color=always --line-range :200 {}'"
+      ];
+    };
+    changeDirWidget = {
+      command = "fd --type d --hidden --exclude .git";
+      options = [
+        "--preview 'tree -C {} | head -200'"
+      ];
+    };
   };
 
   programs.direnv = {
