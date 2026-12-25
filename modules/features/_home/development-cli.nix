@@ -18,10 +18,47 @@
     tree
     htop
     tmux
+    ripgrep
+    fd
+    bat
+    jq
+
+    # Nix tooling
+    statix
+    deadnix
+    nvd
   ];
 
   programs.git = {
     enable = true;
+  };
+
+  programs.delta = {
+    enable = true;
+    enableGitIntegration = true;
+    options = {
+      navigate = true;
+      line-numbers = true;
+    };
+  };
+
+  programs.fzf = {
+    enable = true;
+    enableFishIntegration = true;
+    defaultCommand = "fd --type f --hidden --exclude .git";
+    fileWidgetCommand = "fd --type f --hidden --exclude .git";
+    changeDirWidgetCommand = "fd --type d --hidden --exclude .git";
+    defaultOptions = [
+      "--height=40%"
+      "--layout=reverse"
+      "--border"
+    ];
+    fileWidgetOptions = [
+      "--preview 'bat --style=numbers --color=always --line-range :200 {}'"
+    ];
+    changeDirWidgetOptions = [
+      "--preview 'tree -C {} | head -200'"
+    ];
   };
 
   programs.direnv = {
